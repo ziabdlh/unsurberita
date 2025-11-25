@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugas Unsur Teks Berita</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .card {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-primary {
+        background: #4f46e5;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+      }
+
+      .icon-wrapper {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        padding: 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="gradient-bg">
+    <div class="w-full min-h-full flex items-center justify-center p-6">
+      <div class="card w-full max-w-2xl p-8">
+        <div class="text-center">
+          <div class="icon-wrapper">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="48"
+              height="48"
+              viewbox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              ></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <h1
+            id="page-title"
+            class="text-4xl font-bold mb-3"
+            style="color: #1e293b"
+          >
+            Tugas Unsur Teks Berita
+          </h1>
+          <p id="subtitle" class="text-xl mb-6" style="color: #64748b">
+            Peserta Didik
+          </p>
+          <div
+            class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 text-left rounded-r-lg"
+          >
+            <p id="instruction-text" class="text-base" style="color: #334155">
+              Silakan klik tombol di bawah ini untuk mengerjakan tugas tentang
+              unsur-unsur teks berita. Pastikan Anda telah membaca materi
+              sebelum mengerjakan tugas ini.
+            </p>
+          </div>
+          <a
+            href="https://forms.gle/YDY28aqH2UTPoW639"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="submit-button"
+            class="btn-primary inline-block text-white font-semibold px-8 py-4 rounded-lg text-lg"
+          >
+            📝 Kerjakan Tugas Sekarang
+          </a>
+          <div class="mt-8 pt-6 border-t border-gray-200">
+            <p class="text-sm" style="color: #94a3b8">
+              💡 Tugas akan terbuka di tab baru
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const defaultConfig = {
+        background_color: "#667eea",
+        card_color: "#ffffff",
+        text_color: "#1e293b",
+        button_color: "#4f46e5",
+        accent_color: "#64748b",
+        page_title: "Tugas Unsur Teks Berita",
+        subtitle: "Peserta Didik",
+        instruction_text:
+          "Silakan klik tombol di bawah ini untuk mengerjakan tugas tentang unsur-unsur teks berita. Pastikan Anda telah membaca materi sebelum mengerjakan tugas ini.",
+        button_text: "📝 Kerjakan Tugas Sekarang",
+      };
+
+      async function onConfigChange(config) {
+        const gradientBg = document.querySelector(".gradient-bg");
+        const card = document.querySelector(".card");
+        const titleElement = document.getElementById("page-title");
+        const subtitleElement = document.getElementById("subtitle");
+        const instructionElement = document.getElementById("instruction-text");
+        const buttonElement = document.getElementById("submit-button");
+        const iconWrapper = document.querySelector(".icon-wrapper");
+        const btnPrimary = document.querySelector(".btn-primary");
+
+        const bgColor =
+          config.background_color || defaultConfig.background_color;
+        const cardColor = config.card_color || defaultConfig.card_color;
+        const textColor = config.text_color || defaultConfig.text_color;
+        const buttonColor = config.button_color || defaultConfig.button_color;
+        const accentColor = config.accent_color || defaultConfig.accent_color;
+
+        gradientBg.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${bgColor}dd 100%)`;
+        card.style.backgroundColor = cardColor;
+        titleElement.style.color = textColor;
+        subtitleElement.style.color = accentColor;
+        instructionElement.style.color = textColor;
+        iconWrapper.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${bgColor}dd 100%)`;
+        btnPrimary.style.backgroundColor = buttonColor;
+
+        titleElement.textContent =
+          config.page_title || defaultConfig.page_title;
+        subtitleElement.textContent = config.subtitle || defaultConfig.subtitle;
+        instructionElement.textContent =
+          config.instruction_text || defaultConfig.instruction_text;
+        buttonElement.textContent =
+          config.button_text || defaultConfig.button_text;
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () =>
+                  config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                },
+              },
+              {
+                get: () => config.card_color || defaultConfig.card_color,
+                set: (value) => {
+                  config.card_color = value;
+                  window.elementSdk.setConfig({ card_color: value });
+                },
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                },
+              },
+              {
+                get: () => config.button_color || defaultConfig.button_color,
+                set: (value) => {
+                  config.button_color = value;
+                  window.elementSdk.setConfig({ button_color: value });
+                },
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (value) => {
+                  config.accent_color = value;
+                  window.elementSdk.setConfig({ accent_color: value });
+                },
+              },
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined,
+          }),
+          mapToEditPanelValues: (config) =>
+            new Map([
+              ["page_title", config.page_title || defaultConfig.page_title],
+              ["subtitle", config.subtitle || defaultConfig.subtitle],
+              [
+                "instruction_text",
+                config.instruction_text || defaultConfig.instruction_text,
+              ],
+              ["button_text", config.button_text || defaultConfig.button_text],
+            ]),
+        });
+
+        onConfigChange(window.elementSdk.config);
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9a3e65cf73afe783',t:'MTc2NDA0NDg5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
